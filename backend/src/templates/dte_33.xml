@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Plantilla de referencia para DTE Tipo 33 - Factura Electronica
+  Los placeholders {{...}} son reemplazados dinamicamente en services/dte.js
+  Esta plantilla sirve como documentacion/referencia del formato esperado por el SII.
+-->
+<DTE version="1.0" xmlns="http://www.sii.cl/SiiDte">
+  <Documento ID="F{{FOLIO}}T33">
+    <Encabezado>
+      <IdDoc>
+        <TipoDTE>33</TipoDTE>
+        <Folio>{{FOLIO}}</Folio>
+        <FchEmis>{{FECHA_EMIS}}</FchEmis>
+      </IdDoc>
+      <Emisor>
+        <RUTEmisor>{{RUT_EMISOR}}</RUTEmisor>
+        <RznSoc>{{RAZON_SOCIAL}}</RznSoc>
+        <GiroEmis>{{GIRO}}</GiroEmis>
+        <DirOrigen>{{DIRECCION}}</DirOrigen>
+        <CmnaOrigen>{{COMUNA}}</CmnaOrigen>
+        <CiudadOrigen>{{CIUDAD}}</CiudadOrigen>
+      </Emisor>
+      <Receptor>
+        <RUTRecep>{{RUT_RECEPTOR}}</RUTRecep>
+        <RznSocRecep>{{RAZON_SOCIAL_RECEPTOR}}</RznSocRecep>
+        <GiroRecep>{{GIRO_RECEPTOR}}</GiroRecep>
+        <DirRecep>{{DIRECCION_RECEPTOR}}</DirRecep>
+        <CmnaRecep>{{COMUNA_RECEPTOR}}</CmnaRecep>
+      </Receptor>
+      <Totales>
+        <MntNeto>{{MONTO_NETO}}</MntNeto>
+        <IVA>{{MONTO_IVA}}</IVA>
+        <MntTotal>{{MONTO_TOTAL}}</MntTotal>
+      </Totales>
+    </Encabezado>
+    <!-- Detalles dinamicos por item -->
+    <!-- TED y TmstFirma se insertan dinamicamente -->
+  </Documento>
+</DTE>
